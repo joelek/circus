@@ -57,6 +57,7 @@ guard Album: AlbumBase & {
 	"affinity": number,
 	"duration_ms": number,
 	"tidal"?: number,
+	"musicbrainz"?: string,
 	"categories": CategoryBase[]
 };
 
@@ -168,6 +169,7 @@ guard Movie: MovieBase & {
 	}[],
 	"copyright"?: string,
 	"imdb"?: string,
+	"tmdb"?: integer,
 	"affinity": number,
 	"duration_ms": number
 };
@@ -186,6 +188,7 @@ guard Show: ShowBase & {
 	"summary"?: string,
 	"genres": GenreBase[],
 	"imdb"?: string,
+	"tmdb"?: integer,
 	"affinity": number,
 	"duration_ms": number
 };
@@ -230,6 +233,7 @@ guard Episode: EpisodeBase & {
 	}[],
 	"copyright"?: string,
 	"imdb"?: string,
+	"tmdb"?: integer,
 	"affinity": number,
 	"duration_ms": number
 };

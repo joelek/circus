@@ -152,7 +152,8 @@ export const Album: autoguard.serialization.MessageGuard<Album> = autoguard.guar
 	}, {
 		"year": autoguard.guards.Reference.of(() => YearBase),
 		"copyright": autoguard.guards.String,
-		"tidal": autoguard.guards.Number
+		"tidal": autoguard.guards.Number,
+		"musicbrainz": autoguard.guards.String
 	})
 );
 
@@ -166,7 +167,8 @@ export type Album = autoguard.guards.Intersection<[
 	}, {
 		"year": autoguard.guards.Reference<YearBase>,
 		"copyright": autoguard.guards.String,
-		"tidal": autoguard.guards.Number
+		"tidal": autoguard.guards.Number,
+		"musicbrainz": autoguard.guards.String
 	}>
 ]>;
 
@@ -442,7 +444,8 @@ export const Movie: autoguard.serialization.MessageGuard<Movie> = autoguard.guar
 		"summary": autoguard.guards.String,
 		"last_stream_date": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	})
 );
 
@@ -468,7 +471,8 @@ export type Movie = autoguard.guards.Intersection<[
 		"summary": autoguard.guards.String,
 		"last_stream_date": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	}>
 ]>;
 
@@ -502,7 +506,8 @@ export const Show: autoguard.serialization.MessageGuard<Show> = autoguard.guards
 		"duration_ms": autoguard.guards.Number
 	}, {
 		"summary": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	})
 );
 
@@ -514,7 +519,8 @@ export type Show = autoguard.guards.Intersection<[
 		"duration_ms": autoguard.guards.Number
 	}, {
 		"summary": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	}>
 ]>;
 
@@ -613,7 +619,8 @@ export const Episode: autoguard.serialization.MessageGuard<Episode> = autoguard.
 		"summary": autoguard.guards.String,
 		"last_stream_date": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	})
 );
 
@@ -638,7 +645,8 @@ export type Episode = autoguard.guards.Intersection<[
 		"summary": autoguard.guards.String,
 		"last_stream_date": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	}>
 ]>;
 

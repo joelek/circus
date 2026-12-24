@@ -149,6 +149,7 @@ export async function lookupAlbum(queue: ReadableQueue, album_id: string, api_us
 		affinity: atlas.adjustAffinity(album.affinity),
 		duration_ms: album.duration_ms,
 		tidal: album.tidal ?? undefined,
+		musicbrainz: album.musicbrainz ?? undefined,
 		copyright: album.copyright ?? undefined,
 		categories: await Promise.all((await atlas.links.album_album_categories.filter(queue, album))
 			.map((record) => lookupCategoryBase(queue, hexid(record.category_id), api_user_id)))
@@ -353,6 +354,7 @@ export async function lookupEpisode(queue: ReadableQueue, episode_id: string, ap
 		}))),
 		copyright: episode.copyright ?? undefined,
 		imdb: episode.imdb ?? undefined,
+		tmdb: episode.tmdb ?? undefined,
 		affinity: atlas.adjustAffinity(episode.affinity),
 		duration_ms: episode.duration_ms
 	};
@@ -475,6 +477,7 @@ export async function lookupMovie(queue: ReadableQueue, movie_id: string, api_us
 		}))),
 		copyright: movie.copyright ?? undefined,
 		imdb: movie.imdb ?? undefined,
+		tmdb: movie.tmdb ?? undefined,
 		affinity: atlas.adjustAffinity(movie.affinity),
 		duration_ms: movie.duration_ms
 	};
@@ -648,6 +651,7 @@ export async function lookupShow(queue: ReadableQueue, show_id: string, api_user
 		genres: await Promise.all((await atlas.links.show_show_genres.filter(queue, show))
 			.map((show_genre) => lookupGenreBase(queue, hexid(show_genre.genre_id), api_user_id))),
 		imdb: show.imdb ?? undefined,
+		tmdb: show.tmdb ?? undefined,
 		affinity: atlas.adjustAffinity(show.affinity),
 		duration_ms: show.duration_ms
 	};

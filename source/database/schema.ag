@@ -1,3 +1,5 @@
+# TODO: Determine wether this module is used or not.
+
 guard Directory: {
 	"directory_id": string,
 	"name": string,
@@ -115,7 +117,8 @@ guard Show: {
 	"show_id": string,
 	"name": string,
 	"summary"?: string,
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: string
 };
 
 guard ShowFile: {
@@ -134,11 +137,12 @@ guard Episode: {
 	"episode_id": string,
 	"season_id": string,
 	"title": string,
-	"number": number,
+	"nuber": number,
 	"year"?: number,
 	"summary"?: string,
 	"copyright"?: string,
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: string
 };
 
 guard EpisodeFile: {
@@ -152,7 +156,8 @@ guard Movie: {
 	"year"?: number,
 	"summary"?: string,
 	"copyright"?: string,
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: string
 };
 
 guard MovieFile: {
