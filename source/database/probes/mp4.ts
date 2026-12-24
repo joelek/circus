@@ -235,7 +235,6 @@ export function probe(fd: number): schema.Probe {
 					season: tags.season_number,
 					episode: tags.episode_number,
 					year: tags.year,
-					summary: tags.comment,
 					show: {
 						title: tags.show,
 						summary: undefined,
@@ -249,7 +248,6 @@ export function probe(fd: number): schema.Probe {
 					type: "movie",
 					title: tags.title,
 					year: tags.year,
-					summary: tags.comment,
 					genres: is.absent(tags.genre) ? [] : tags.genre.split(";").map((genre) => genre.trim()),
 					actors: []
 				};
