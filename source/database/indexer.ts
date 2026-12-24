@@ -296,7 +296,8 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 			show_id: show_id,
 			name: metadata.title,
 			summary: metadata.summary ?? null,
-			imdb: metadata.imdb ?? null
+			imdb: metadata.imdb ?? null,
+			tmdb: metadata.tmdb ?? null
 		});
 		for (let [index, actor] of metadata.actors.entries()) {
 			let actor_id = makeBinaryId("actor", actor);
@@ -337,7 +338,8 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 			show_id: show_id,
 			name: metadata.show.title,
 			summary: metadata.show.summary ?? null,
-			imdb: metadata.show.imdb ?? null
+			imdb: metadata.show.imdb ?? null,
+			tmdb: metadata.show.tmdb ?? null
 		});
 		let season_id = makeBinaryId("season", show_id, `${metadata.season}`);
 		await stores.seasons.update(queue, typeof metadata.season === "number" ? {
@@ -359,7 +361,8 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 			year_id: year_id ?? null,
 			summary: metadata.summary ?? null,
 			copyright: metadata.copyright ?? null,
-			imdb: metadata.imdb ?? null
+			imdb: metadata.imdb ?? null,
+			tmdb: metadata.tmdb ?? null
 		});
 		for (let [index, actor] of metadata.show.actors.entries()) {
 			let actor_id = makeBinaryId("actor", actor);
@@ -402,7 +405,8 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 			year_id: year_id ?? null,
 			summary: metadata.summary ?? null,
 			copyright: metadata.copyright ?? null,
-			imdb: metadata.imdb ?? null
+			imdb: metadata.imdb ?? null,
+			tmdb: metadata.tmdb ?? null
 		});
 		for (let [index, actor] of metadata.actors.entries()) {
 			let actor_id = makeBinaryId("actor", actor);

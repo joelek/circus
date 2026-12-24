@@ -9,7 +9,8 @@ export const ShowMetadata: autoguard.serialization.MessageGuard<ShowMetadata> = 
 	"actors": autoguard.guards.Array.of(autoguard.guards.String)
 }, {
 	"summary": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 });
 
 export type ShowMetadata = autoguard.guards.Object<{
@@ -19,7 +20,8 @@ export type ShowMetadata = autoguard.guards.Object<{
 	"actors": autoguard.guards.Array<autoguard.guards.String>
 }, {
 	"summary": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 }>;
 
 export const EpisodeMetadata: autoguard.serialization.MessageGuard<EpisodeMetadata> = autoguard.guards.Object.of({
@@ -40,13 +42,15 @@ export const EpisodeMetadata: autoguard.serialization.MessageGuard<EpisodeMetada
 		"actors": autoguard.guards.Array.of(autoguard.guards.String)
 	}, {
 		"summary": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	})
 }, {
 	"year": autoguard.guards.Number,
 	"summary": autoguard.guards.String,
 	"copyright": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 });
 
 export type EpisodeMetadata = autoguard.guards.Object<{
@@ -67,13 +71,15 @@ export type EpisodeMetadata = autoguard.guards.Object<{
 		"actors": autoguard.guards.Array<autoguard.guards.String>
 	}, {
 		"summary": autoguard.guards.String,
-		"imdb": autoguard.guards.String
+		"imdb": autoguard.guards.String,
+		"tmdb": autoguard.guards.Integer
 	}>
 }, {
 	"year": autoguard.guards.Number,
 	"summary": autoguard.guards.String,
 	"copyright": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 }>;
 
 export const MovieMetadata: autoguard.serialization.MessageGuard<MovieMetadata> = autoguard.guards.Object.of({
@@ -85,7 +91,8 @@ export const MovieMetadata: autoguard.serialization.MessageGuard<MovieMetadata> 
 	"year": autoguard.guards.Number,
 	"summary": autoguard.guards.String,
 	"copyright": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 });
 
 export type MovieMetadata = autoguard.guards.Object<{
@@ -97,7 +104,8 @@ export type MovieMetadata = autoguard.guards.Object<{
 	"year": autoguard.guards.Number,
 	"summary": autoguard.guards.String,
 	"copyright": autoguard.guards.String,
-	"imdb": autoguard.guards.String
+	"imdb": autoguard.guards.String,
+	"tmdb": autoguard.guards.Integer
 }>;
 
 export const TrackMetadata: autoguard.serialization.MessageGuard<TrackMetadata> = autoguard.guards.Object.of({

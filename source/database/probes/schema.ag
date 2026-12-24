@@ -4,7 +4,8 @@ guard ShowMetadata: {
 	"summary"?: string,
 	"genres": string[],
 	"actors": string[],
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: integer
 };
 
 guard EpisodeMetadata: {
@@ -22,10 +23,12 @@ guard EpisodeMetadata: {
 		"summary"?: string,
 		"genres": string[],
 		"actors": string[],
-		"imdb"?: string
+		"imdb"?: string,
+		"tmdb"?: integer
 	},
 	"copyright"?: string,
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: integer
 };
 
 guard MovieMetadata: {
@@ -36,7 +39,8 @@ guard MovieMetadata: {
 	"genres": string[],
 	"actors": string[],
 	"copyright"?: string,
-	"imdb"?: string
+	"imdb"?: string,
+	"tmdb"?: integer
 };
 
 guard TrackMetadata: {

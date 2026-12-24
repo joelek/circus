@@ -227,6 +227,7 @@ const shows = context.createStore({
 	name: context.createStringField({ searchable: true }),
 	summary: context.createNullableStringField(),
 	imdb: context.createNullableStringField(),
+	tmdb: context.createNullableIntegerField(),
 	timestamp_ms: context.createNullableIntegerField(),
 	affinity: context.createNumberField(),
 	duration_ms: context.createIntegerField()
@@ -268,6 +269,7 @@ const episodes = context.createStore({
 	summary: context.createNullableStringField(),
 	copyright: context.createNullableStringField(),
 	imdb: context.createNullableStringField(),
+	tmdb: context.createNullableIntegerField(),
 	timestamp_ms: context.createNullableIntegerField(),
 	affinity: context.createNumberField(),
 	duration_ms: context.createIntegerField()
@@ -293,6 +295,7 @@ const movies = context.createStore({
 	summary: context.createNullableStringField(),
 	copyright: context.createNullableStringField(),
 	imdb: context.createNullableStringField(),
+	tmdb: context.createNullableIntegerField(),
 	timestamp_ms: context.createNullableIntegerField(),
 	affinity: context.createNumberField(),
 	duration_ms: context.createIntegerField()
