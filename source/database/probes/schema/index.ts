@@ -172,6 +172,7 @@ export const AlbumMetadata: autoguard.serialization.MessageGuard<AlbumMetadata> 
 	"year": autoguard.guards.Number,
 	"copyright": autoguard.guards.String,
 	"tidal": autoguard.guards.Number,
+	"musicbrainz": autoguard.guards.String,
 	"genres": autoguard.guards.Array.of(autoguard.guards.String)
 });
 
@@ -197,6 +198,7 @@ export type AlbumMetadata = autoguard.guards.Object<{
 	"year": autoguard.guards.Number,
 	"copyright": autoguard.guards.String,
 	"tidal": autoguard.guards.Number,
+	"musicbrainz": autoguard.guards.String,
 	"genres": autoguard.guards.Array<autoguard.guards.String>
 }>;
 

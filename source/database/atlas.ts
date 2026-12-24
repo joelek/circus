@@ -145,6 +145,7 @@ const albums = context.createStore({
 	affinity: context.createNumberField(),
 	duration_ms: context.createIntegerField(),
 	tidal: context.createNullableIntegerField(),
+	musicbrainz: context.createNullableStringField(),
 	year: context.createNullableIntegerField()
 }, ["album_id"], {
 	title: context.createIncreasingOrder()

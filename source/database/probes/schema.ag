@@ -74,6 +74,7 @@ guard AlbumMetadata: {
 	}[],
 	"copyright"?: string,
 	"tidal"?: number,
+	"musicbrainz"?: string,
 	"genres"?: string[]
 };
 

@@ -518,7 +518,8 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 			title: metadata.title,
 			copyright: metadata.copyright,
 			year_id: year_id ?? null,
-			tidal: metadata.tidal
+			tidal: metadata.tidal,
+			musicbrainz: metadata.musicbrainz
 		});
 		for (let [index, artist] of metadata.artists.entries()) {
 			let artist_id = makeBinaryId("artist", artist);
