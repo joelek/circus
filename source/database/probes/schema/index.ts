@@ -119,6 +119,7 @@ export const TrackMetadata: autoguard.serialization.MessageGuard<TrackMetadata> 
 		"year": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
 		"tidal": autoguard.guards.Number,
+		"musizbrainz": autoguard.guards.String,
 		"genres": autoguard.guards.Array.of(autoguard.guards.String)
 	}),
 	"artists": autoguard.guards.Array.of(autoguard.guards.String)
@@ -145,6 +146,7 @@ export type TrackMetadata = autoguard.guards.Object<{
 		"year": autoguard.guards.Number,
 		"copyright": autoguard.guards.String,
 		"tidal": autoguard.guards.Number,
+		"musizbrainz": autoguard.guards.String,
 		"genres": autoguard.guards.Array<autoguard.guards.String>
 	}>,
 	"artists": autoguard.guards.Array<autoguard.guards.String>

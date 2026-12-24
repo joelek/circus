@@ -53,6 +53,7 @@ guard TrackMetadata: {
 		"artists": string[],
 		"copyright"?: string,
 		"tidal"?: number,
+		"musizbrainz"?: string,
 		"genres"?: string[]
 	},
 	"artists": string[],
