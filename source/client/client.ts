@@ -629,6 +629,17 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					})
 			);
 		}
+		let tmdb = contextMenuEntity.tmdb;
+		if (is.present(tmdb)) {
+			contextMenuItems.append(
+				xml.element("button")
+					.add(xml.text("TMDB"))
+					.on("click", async () => {
+						window.open(`https://www.themoviedb.org/movie/${tmdb}`);
+						showContextMenu.updateState(false);
+					})
+			);
+		}
 	} else if (apischema.objects.Show.is(contextMenuEntity)) {
 		let imdb = contextMenuEntity.imdb;
 		if (is.present(imdb)) {
@@ -641,6 +652,17 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					})
 			);
 		}
+		let tmdb = contextMenuEntity.tmdb;
+		if (is.present(tmdb)) {
+			contextMenuItems.append(
+				xml.element("button")
+					.add(xml.text("TMDB"))
+					.on("click", async () => {
+						window.open(`https://www.themoviedb.org/tv/${tmdb}`);
+						showContextMenu.updateState(false);
+					})
+			);
+		}
 	} else if (apischema.objects.Episode.is(contextMenuEntity)) {
 		let imdb = contextMenuEntity.imdb;
 		if (is.present(imdb)) {
@@ -649,6 +671,17 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					.add(xml.text("IMDB"))
 					.on("click", async () => {
 						window.open(`https://www.imdb.com/title/${imdb}`);
+						showContextMenu.updateState(false);
+					})
+			);
+		}
+		let tmdb = contextMenuEntity.tmdb;
+		if (is.present(tmdb)) {
+			contextMenuItems.append(
+				xml.element("button")
+					.add(xml.text("TMDB"))
+					.on("click", async () => {
+						window.open(`https://www.themoviedb.org/tv/${tmdb}/season/${contextMenuEntity.season.number}/episode/${contextMenuEntity.number}`);
 						showContextMenu.updateState(false);
 					})
 			);
@@ -684,6 +717,17 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					.add(xml.text("TIDAL"))
 					.on("click", async () => {
 						window.open(`https://listen.tidal.com/album/${tidal}/`);
+						showContextMenu.updateState(false);
+					})
+			);
+		}
+		let musicbrainz = contextMenuEntity.musicbrainz;
+		if (is.present(musicbrainz)) {
+			contextMenuItems.append(
+				xml.element("button")
+					.add(xml.text("Musicbrainz"))
+					.on("click", async () => {
+						window.open(`https://musicbrainz.org/release/${musicbrainz}`);
 						showContextMenu.updateState(false);
 					})
 			);
