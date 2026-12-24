@@ -442,6 +442,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 		await stores.albums.update(queue, {
 			album_id: album_id,
 			title: metadata.album.title,
+			copyright: metadata.album.copyright ?? null,
 			year_id: year_id ?? null,
 			tidal: metadata.album.tidal
 		});
