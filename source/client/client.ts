@@ -675,8 +675,8 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					})
 			);
 		}
-		let tmdb = contextMenuEntity.tmdb;
-		if (is.present(tmdb)) {
+		let tmdb = contextMenuEntity.tmdb; // NOTE: TMDB does not have a convenient way of linking to an episode through its id.
+		if (is.present(tmdb) && false) {
 			contextMenuItems.append(
 				xml.element("button")
 					.add(xml.text("TMDB"))
