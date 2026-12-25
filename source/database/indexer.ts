@@ -291,7 +291,7 @@ async function associateArtistFiles(queue: WritableQueue, artist_id: Uint8Array,
 async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, ...file_ids: Array<Uint8Array>): Promise<void> {
 	let metadata = probe.metadata;
 	if (probes.schema.ShowMetadata.is(metadata)) {
-		let show_id = makeBinaryId("show", metadata.title);
+		let show_id = makeBinaryId("show", metadata.title); // TODO: Add year.
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.title,
@@ -333,7 +333,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 				year: metadata.year
 			});
 		}
-		let show_id = makeBinaryId("show", metadata.show.title);
+		let show_id = makeBinaryId("show", metadata.show.title); // TODO: Add show year.
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.show.title,
