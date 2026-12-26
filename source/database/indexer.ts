@@ -1,7 +1,6 @@
 import * as libcrypto from "crypto";
 import * as libfs from "fs";
 import * as autoguard from "@joelek/autoguard";
-import * as schema from "./schema";
 import * as indices from "../jsondb/";
 import * as is from "../is";
 import * as probes from "./probes";
@@ -1308,102 +1307,6 @@ export async function computeMovieSuggestions(queue: WritableQueue): Promise<voi
 	}
 };
 
-export async function migrateLegacyData(queue: WritableQueue): Promise<void> {
-	if (libfs.existsSync(TABLES_ROOT.join("/"))) {
-		console.log(`Migrating legacy data...`);
-		let users = loadTable("users", schema.User, (record) => record.user_id);
-		for (let user of users) {
-			try {
-				await stores.users.insert(queue, {
-					...user,
-					user_id: binid(user.user_id)
-				});
-			} catch (error) {}
-		}
-		users.close();
-		let keys = loadTable("keys", schema.Key, (record) => record.key_id);
-		for (let key of keys) {
-			try {
-				await stores.keys.insert(queue, {
-					...key,
-					key_id: binid(key.key_id),
-					user_id: key.user_id != null ? binid(key.user_id) : null
-				});
-			} catch (error) {}
-		}
-		keys.close();
-		let tokens = loadTable("tokens", schema.Token, (record) => record.token_id);
-		for (let token of tokens) {
-			try {
-				await stores.tokens.insert(queue, {
-					...token,
-					token_id: binid(token.token_id),
-					user_id: binid(token.user_id),
-					hash: binid(token.hash)
-				});
-			} catch (error) {}
-		}
-		tokens.close();
-		let streams = loadTable("streams", schema.Stream, (record) => record.stream_id);
-		for (let stream of streams) {
-			try {
-				let file = await stores.files.lookup(queue, { file_id: binid(stream.file_id) });
-				let mime = "application/octet-stream";
-				try {
-					mime = (await stores.audio_files.lookup(queue, file)).mime;
-				} catch (error) {}
-				try {
-					mime = (await stores.image_files.lookup(queue, file)).mime;
-				} catch (error) {}
-				try {
-					mime = (await stores.metadata_files.lookup(queue, file)).mime;
-				} catch (error) {}
-				try {
-					mime = (await stores.subtitle_files.lookup(queue, file)).mime;
-				} catch (error) {}
-				try {
-					mime = (await stores.video_files.lookup(queue, file)).mime;
-				} catch (error) {}
-				if (mime.startsWith("audio/") || mime.startsWith("video/")) {
-					await createStream(queue, {
-						...stream,
-						stream_id: binid(stream.stream_id),
-						user_id: binid(stream.user_id),
-						file_id: binid(stream.file_id)
-					});
-				}
-			} catch (error) {}
-		}
-		streams.close();
-		let playlists = loadTable("playlists", schema.Playlist, (record) => record.playlist_id);
-		for (let playlist of playlists) {
-			try {
-				await stores.playlists.update(queue, {
-					...playlist,
-					playlist_id: binid(playlist.playlist_id),
-					user_id: binid(playlist.user_id)
-				});
-			} catch (error) {}
-		}
-		playlists.close();
-		let playlist_items = loadTable("playlist_items", schema.PlaylistItem, (record) => record.playlist_item_id);
-		for (let playlist_item of playlist_items) {
-			try {
-				await stores.playlist_items.update(queue, {
-					...playlist_item,
-					playlist_item_id: binid(playlist_item.playlist_item_id),
-					playlist_id: binid(playlist_item.playlist_id),
-					track_id: binid(playlist_item.track_id)
-				});
-			} catch (error) {}
-		}
-		playlist_items.close();
-		libfs.rmSync(TABLES_ROOT.join("/"), { force: true, recursive: true });
-	}
-	if (libfs.existsSync(INDICES_ROOT.join("/"))) {
-		libfs.rmSync(INDICES_ROOT.join("/"), { force: true, recursive: true });
-	}
-};
 
 export const stats = {
 	librarySize: 0,
@@ -1478,9 +1381,6 @@ export async function runIndexer(): Promise<void> {
 	});
 	await transactionManager.enqueueWritableTransaction(async (queue) => {
 		await computeMovieSuggestions(queue);
-	});
-	await transactionManager.enqueueWritableTransaction(async (queue) => {
-		await migrateLegacyData(queue);
 	});
 	await transactionManager.enqueueWritableTransaction(async (queue) => {
 		console.log(`Cleaning up...`);
