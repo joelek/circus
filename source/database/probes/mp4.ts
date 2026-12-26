@@ -239,8 +239,7 @@ export function probe(fd: number): schema.Probe {
 						title: tags.show,
 						summary: undefined,
 						genres: is.absent(tags.genre) ? [] : tags.genre.split(";").map((genre) => genre.trim()),
-						actors: [],
-						year: undefined // TODO: Add year.
+						actors: []
 					}
 				};
 				result.metadata = metadata;

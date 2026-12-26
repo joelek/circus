@@ -299,7 +299,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 				year: metadata.year
 			});
 		}
-		let show_id = makeBinaryId("show", metadata.title); // TODO: Add year.
+		let show_id = makeBinaryId("show", metadata.title);
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.title,
@@ -350,7 +350,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 				year: metadata.show.year
 			});
 		}
-		let show_id = makeBinaryId("show", metadata.show.title); // TODO: Add show year.
+		let show_id = makeBinaryId("show", metadata.show.title);
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.show.title,
