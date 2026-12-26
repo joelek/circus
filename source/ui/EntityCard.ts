@@ -373,6 +373,7 @@ export class EntityCardFactory {
 		];
 		let tags = [
 			"Episode",
+			`E${episode.number}`,
 			is.present(episode.year) ? `${episode.year.year}` : undefined,
 			metadata.formatDuration(episode.duration_ms)
 		].filter(is.present).map((tag) => xnode.element("div.entity-card__tag").add(xnode.text(tag)));
