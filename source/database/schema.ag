@@ -1,4 +1,4 @@
-# TODO: Determine wether this module is used or not.
+# NOTE: Only the file guards are used.
 
 guard Directory: {
 	"directory_id": string,
