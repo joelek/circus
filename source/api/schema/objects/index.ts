@@ -505,6 +505,7 @@ export const Show: autoguard.serialization.MessageGuard<Show> = autoguard.guards
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number
 	}, {
+		"year": autoguard.guards.Reference.of(() => YearBase),
 		"summary": autoguard.guards.String,
 		"imdb": autoguard.guards.String,
 		"tmdb": autoguard.guards.Integer
@@ -518,6 +519,7 @@ export type Show = autoguard.guards.Intersection<[
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number
 	}, {
+		"year": autoguard.guards.Reference<YearBase>,
 		"summary": autoguard.guards.String,
 		"imdb": autoguard.guards.String,
 		"tmdb": autoguard.guards.Integer

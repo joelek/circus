@@ -481,6 +481,7 @@ export class EntityCardFactory {
 		let subtitles = show.genres.map((genre) => this.entityTitleFactory.forGenre(genre));
 		let tags = [
 			"Show",
+			is.present(show.year) ? `${show.year.year}` : undefined,
 			metadata.formatDuration(show.duration_ms)
 		].filter(is.present).map((tag) => xnode.element("div.entity-card__tag").add(xnode.text(tag)));
 		return this.make(link, image, titles, subtitles, tags, show.summary, undefined, options);

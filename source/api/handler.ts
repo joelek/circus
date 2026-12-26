@@ -647,6 +647,7 @@ export async function lookupShow(queue: ReadableQueue, show_id: string, api_user
 	let show = await atlas.stores.shows.lookup(queue, { show_id: binid(show_id) });
 	return {
 		...show_base,
+		year: show.year_id != null ? await lookupYearBase(queue, hexid(show.year_id), api_user_id) : undefined,
 		summary: config.use_demo_mode ? "Show summary." : show.summary ?? undefined,
 		genres: await Promise.all((await atlas.links.show_show_genres.filter(queue, show))
 			.map((show_genre) => lookupGenreBase(queue, hexid(show_genre.genre_id), api_user_id))),

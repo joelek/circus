@@ -185,6 +185,7 @@ guard ShowBase: {
 };
 
 guard Show: ShowBase & {
+	"year"?: YearBase,
 	"summary"?: string,
 	"genres": GenreBase[],
 	"imdb"?: string,
