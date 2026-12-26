@@ -86,7 +86,7 @@ export class EntityTitleFactory {
 	}
 
 	forEpisode(episode: api.EpisodeBase): xnode.XElement {
-		return this.make(this.entityLinkFactory.forEpisode(episode), `E${episode.number}: ${episode.title}`);
+		return this.make(this.entityLinkFactory.forEpisode(episode), `${episode.number}: ${episode.title}`);
 	}
 
 	forFile(file: api.FileBase): xnode.XElement {
