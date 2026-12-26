@@ -237,7 +237,6 @@ export function probe(fd: number): schema.Probe {
 					year: tags.year,
 					show: {
 						title: tags.show,
-						summary: undefined,
 						genres: is.absent(tags.genre) ? [] : tags.genre.split(";").map((genre) => genre.trim()),
 						actors: []
 					}
