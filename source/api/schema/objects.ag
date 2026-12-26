@@ -1,3 +1,8 @@
+guard ImageResource: ../../database/schema/ImageFile;
+guard VideoResource: ../../database/schema/VideoFile;
+guard AudioResource: ../../database/schema/AudioFile;
+guard SubtitleResource: ../../database/schema/SubtitleFile;
+
 guard LanguageBase: {
 	"language_id": string,
 	"name": string
@@ -29,7 +34,7 @@ guard Actor: ActorBase & {
 guard ArtistBase: {
 	"artist_id": string,
 	"title": string,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard Artist: ArtistBase & {
@@ -47,7 +52,7 @@ guard ArtistContext: Artist & {
 guard AlbumBase: {
 	"album_id": string,
 	"title": string,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard Album: AlbumBase & {
@@ -91,7 +96,7 @@ guard TrackBase: {
 guard Track: TrackBase & {
 	"artists": ArtistBase[],
 	"last_stream_date"?: number,
-	"media": ../../database/schema/AudioFile,
+	"media": AudioResource,
 	"copyright"?: string,
 	"affinity": number,
 	"duration_ms": number
@@ -119,7 +124,7 @@ guard PlaylistBase: {
 guard Playlist: PlaylistBase & {
 	"affinity": number,
 	"duration_ms": number,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard PlaylistContext: Playlist & {
@@ -152,7 +157,7 @@ guard Genre: GenreBase & {
 guard MovieBase: {
 	"movie_id": string,
 	"title": string,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard Movie: MovieBase & {
@@ -160,7 +165,7 @@ guard Movie: MovieBase & {
 	"summary"?: string,
 	"genres": GenreBase[],
 	"last_stream_date"?: number,
-	"media": ../../database/schema/VideoFile,
+	"media": VideoResource,
 	"subtitles": {
 		"file_id": string,
 		"mime": string | "text/vtt",
@@ -181,7 +186,7 @@ guard MovieContext: Movie & {
 guard ShowBase: {
 	"show_id": string,
 	"title": string,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard Show: ShowBase & {
@@ -225,7 +230,7 @@ guard Episode: EpisodeBase & {
 	"year"?: YearBase,
 	"summary"?: string,
 	"last_stream_date"?: number,
-	"media": ../../database/schema/VideoFile,
+	"media": VideoResource,
 	"subtitles": {
 		"file_id": string,
 		"mime": string | "text/vtt",
@@ -245,7 +250,7 @@ guard EpisodeContext: Episode & {
 
 guard SubtitleBase: {
 	"subtitle_id": string,
-	"subtitle": ../../database/schema/SubtitleFile
+	"subtitle": SubtitleResource
 };
 
 guard Subtitle: SubtitleBase & {
@@ -271,7 +276,7 @@ guard YearBase: {
 
 guard Year: YearBase & {
 	"affinity": number,
-	"artwork": ../../database/schema/ImageFile[]
+	"artwork": ImageResource[]
 };
 
 guard YearContext: Year & {
@@ -299,7 +304,7 @@ guard FileBase: {
 guard File: FileBase & {
 	"size": number,
 	"parent"?: DirectoryBase,
-	"media": ../../database/schema/AudioFile | ../../database/schema/VideoFile
+	"media": AudioResource | VideoResource
 };
 
 guard FileContext: File & {

@@ -6,6 +6,22 @@ import { ImageFile } from "../../../database/schema";
 import { SubtitleFile } from "../../../database/schema";
 import { VideoFile } from "../../../database/schema";
 
+export const ImageResource: autoguard.serialization.MessageGuard<ImageResource> = autoguard.guards.Reference.of(() => ImageFile);
+
+export type ImageResource = autoguard.guards.Reference<ImageFile>;
+
+export const VideoResource: autoguard.serialization.MessageGuard<VideoResource> = autoguard.guards.Reference.of(() => VideoFile);
+
+export type VideoResource = autoguard.guards.Reference<VideoFile>;
+
+export const AudioResource: autoguard.serialization.MessageGuard<AudioResource> = autoguard.guards.Reference.of(() => AudioFile);
+
+export type AudioResource = autoguard.guards.Reference<AudioFile>;
+
+export const SubtitleResource: autoguard.serialization.MessageGuard<SubtitleResource> = autoguard.guards.Reference.of(() => SubtitleFile);
+
+export type SubtitleResource = autoguard.guards.Reference<SubtitleFile>;
+
 export const LanguageBase: autoguard.serialization.MessageGuard<LanguageBase> = autoguard.guards.Object.of({
 	"language_id": autoguard.guards.String,
 	"name": autoguard.guards.String
@@ -83,13 +99,13 @@ export type Actor = autoguard.guards.Intersection<[
 export const ArtistBase: autoguard.serialization.MessageGuard<ArtistBase> = autoguard.guards.Object.of({
 	"artist_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 }, {});
 
 export type ArtistBase = autoguard.guards.Object<{
 	"artist_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 }, {}>;
 
 export const Artist: autoguard.serialization.MessageGuard<Artist> = autoguard.guards.Intersection.of(
@@ -133,13 +149,13 @@ export type ArtistContext = autoguard.guards.Intersection<[
 export const AlbumBase: autoguard.serialization.MessageGuard<AlbumBase> = autoguard.guards.Object.of({
 	"album_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 }, {});
 
 export type AlbumBase = autoguard.guards.Object<{
 	"album_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 }, {}>;
 
 export const Album: autoguard.serialization.MessageGuard<Album> = autoguard.guards.Intersection.of(
@@ -250,7 +266,7 @@ export const Track: autoguard.serialization.MessageGuard<Track> = autoguard.guar
 	autoguard.guards.Reference.of(() => TrackBase),
 	autoguard.guards.Object.of({
 		"artists": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ArtistBase)),
-		"media": autoguard.guards.Reference.of(() => AudioFile),
+		"media": autoguard.guards.Reference.of(() => AudioResource),
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number
 	}, {
@@ -263,7 +279,7 @@ export type Track = autoguard.guards.Intersection<[
 	autoguard.guards.Reference<TrackBase>,
 	autoguard.guards.Object<{
 		"artists": autoguard.guards.Array<autoguard.guards.Reference<ArtistBase>>,
-		"media": autoguard.guards.Reference<AudioFile>,
+		"media": autoguard.guards.Reference<AudioResource>,
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number
 	}, {
@@ -323,7 +339,7 @@ export const Playlist: autoguard.serialization.MessageGuard<Playlist> = autoguar
 	autoguard.guards.Object.of({
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number,
-		"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+		"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 	}, {})
 );
 
@@ -332,7 +348,7 @@ export type Playlist = autoguard.guards.Intersection<[
 	autoguard.guards.Object<{
 		"affinity": autoguard.guards.Number,
 		"duration_ms": autoguard.guards.Number,
-		"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+		"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 	}, {}>
 ]>;
 
@@ -413,20 +429,20 @@ export type Genre = autoguard.guards.Intersection<[
 export const MovieBase: autoguard.serialization.MessageGuard<MovieBase> = autoguard.guards.Object.of({
 	"movie_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 }, {});
 
 export type MovieBase = autoguard.guards.Object<{
 	"movie_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 }, {}>;
 
 export const Movie: autoguard.serialization.MessageGuard<Movie> = autoguard.guards.Intersection.of(
 	autoguard.guards.Reference.of(() => MovieBase),
 	autoguard.guards.Object.of({
 		"genres": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => GenreBase)),
-		"media": autoguard.guards.Reference.of(() => VideoFile),
+		"media": autoguard.guards.Reference.of(() => VideoResource),
 		"subtitles": autoguard.guards.Array.of(autoguard.guards.Object.of({
 			"file_id": autoguard.guards.String,
 			"mime": autoguard.guards.Union.of(
@@ -453,7 +469,7 @@ export type Movie = autoguard.guards.Intersection<[
 	autoguard.guards.Reference<MovieBase>,
 	autoguard.guards.Object<{
 		"genres": autoguard.guards.Array<autoguard.guards.Reference<GenreBase>>,
-		"media": autoguard.guards.Reference<VideoFile>,
+		"media": autoguard.guards.Reference<VideoResource>,
 		"subtitles": autoguard.guards.Array<autoguard.guards.Object<{
 			"file_id": autoguard.guards.String,
 			"mime": autoguard.guards.Union<[
@@ -489,13 +505,13 @@ export type MovieContext = autoguard.guards.Intersection<[
 export const ShowBase: autoguard.serialization.MessageGuard<ShowBase> = autoguard.guards.Object.of({
 	"show_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+	"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 }, {});
 
 export type ShowBase = autoguard.guards.Object<{
 	"show_id": autoguard.guards.String,
 	"title": autoguard.guards.String,
-	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+	"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 }, {}>;
 
 export const Show: autoguard.serialization.MessageGuard<Show> = autoguard.guards.Intersection.of(
@@ -603,7 +619,7 @@ export type EpisodeBase = autoguard.guards.Object<{
 export const Episode: autoguard.serialization.MessageGuard<Episode> = autoguard.guards.Intersection.of(
 	autoguard.guards.Reference.of(() => EpisodeBase),
 	autoguard.guards.Object.of({
-		"media": autoguard.guards.Reference.of(() => VideoFile),
+		"media": autoguard.guards.Reference.of(() => VideoResource),
 		"subtitles": autoguard.guards.Array.of(autoguard.guards.Object.of({
 			"file_id": autoguard.guards.String,
 			"mime": autoguard.guards.Union.of(
@@ -629,7 +645,7 @@ export const Episode: autoguard.serialization.MessageGuard<Episode> = autoguard.
 export type Episode = autoguard.guards.Intersection<[
 	autoguard.guards.Reference<EpisodeBase>,
 	autoguard.guards.Object<{
-		"media": autoguard.guards.Reference<VideoFile>,
+		"media": autoguard.guards.Reference<VideoResource>,
 		"subtitles": autoguard.guards.Array<autoguard.guards.Object<{
 			"file_id": autoguard.guards.String,
 			"mime": autoguard.guards.Union<[
@@ -664,12 +680,12 @@ export type EpisodeContext = autoguard.guards.Intersection<[
 
 export const SubtitleBase: autoguard.serialization.MessageGuard<SubtitleBase> = autoguard.guards.Object.of({
 	"subtitle_id": autoguard.guards.String,
-	"subtitle": autoguard.guards.Reference.of(() => SubtitleFile)
+	"subtitle": autoguard.guards.Reference.of(() => SubtitleResource)
 }, {});
 
 export type SubtitleBase = autoguard.guards.Object<{
 	"subtitle_id": autoguard.guards.String,
-	"subtitle": autoguard.guards.Reference<SubtitleFile>
+	"subtitle": autoguard.guards.Reference<SubtitleResource>
 }, {}>;
 
 export const Subtitle: autoguard.serialization.MessageGuard<Subtitle> = autoguard.guards.Intersection.of(
@@ -736,7 +752,7 @@ export const Year: autoguard.serialization.MessageGuard<Year> = autoguard.guards
 	autoguard.guards.Reference.of(() => YearBase),
 	autoguard.guards.Object.of({
 		"affinity": autoguard.guards.Number,
-		"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageFile))
+		"artwork": autoguard.guards.Array.of(autoguard.guards.Reference.of(() => ImageResource))
 	}, {})
 );
 
@@ -744,7 +760,7 @@ export type Year = autoguard.guards.Intersection<[
 	autoguard.guards.Reference<YearBase>,
 	autoguard.guards.Object<{
 		"affinity": autoguard.guards.Number,
-		"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageFile>>
+		"artwork": autoguard.guards.Array<autoguard.guards.Reference<ImageResource>>
 	}, {}>
 ]>;
 
@@ -815,8 +831,8 @@ export const File: autoguard.serialization.MessageGuard<File> = autoguard.guards
 	autoguard.guards.Object.of({
 		"size": autoguard.guards.Number,
 		"media": autoguard.guards.Union.of(
-			autoguard.guards.Reference.of(() => AudioFile),
-			autoguard.guards.Reference.of(() => VideoFile)
+			autoguard.guards.Reference.of(() => AudioResource),
+			autoguard.guards.Reference.of(() => VideoResource)
 		)
 	}, {
 		"parent": autoguard.guards.Reference.of(() => DirectoryBase)
@@ -828,8 +844,8 @@ export type File = autoguard.guards.Intersection<[
 	autoguard.guards.Object<{
 		"size": autoguard.guards.Number,
 		"media": autoguard.guards.Union<[
-			autoguard.guards.Reference<AudioFile>,
-			autoguard.guards.Reference<VideoFile>
+			autoguard.guards.Reference<AudioResource>,
+			autoguard.guards.Reference<VideoResource>
 		]>
 	}, {
 		"parent": autoguard.guards.Reference<DirectoryBase>
@@ -928,6 +944,10 @@ export type Entity = autoguard.guards.Union<[
 
 export namespace Autoguard {
 	export const Guards = {
+		"ImageResource": autoguard.guards.Reference.of(() => ImageResource),
+		"VideoResource": autoguard.guards.Reference.of(() => VideoResource),
+		"AudioResource": autoguard.guards.Reference.of(() => AudioResource),
+		"SubtitleResource": autoguard.guards.Reference.of(() => SubtitleResource),
 		"LanguageBase": autoguard.guards.Reference.of(() => LanguageBase),
 		"Language": autoguard.guards.Reference.of(() => Language),
 		"CategoryBase": autoguard.guards.Reference.of(() => CategoryBase),

@@ -7,7 +7,7 @@ import { EntityTitleFactory } from "./EntityTitleFactory";
 import { EntityLinkFactory } from "./EntityLink";
 import { ImageBoxFactory, AspectRatio } from "./ImageBox";
 import { PlaybackButtonFactory } from "./PlaybackButton";
-import { AudioFile, ImageFile, VideoFile } from "../database/schema";
+import { AudioResource, ImageResource, VideoResource } from "../api/schema/objects";
 
 const CSS = `
 	.entity-card {
@@ -109,7 +109,7 @@ const CSS = `
 	}
 `;
 
-function isHighDefinitionAudioFile({ sample_rate_hz, channel_count, bits_per_sample }: AudioFile): boolean {
+function isHighDefinitionAudioFile({ sample_rate_hz, channel_count, bits_per_sample }: AudioResource): boolean {
 	if (sample_rate_hz == null || sample_rate_hz < 44100) {
 		return false;
 	}
@@ -122,7 +122,7 @@ function isHighDefinitionAudioFile({ sample_rate_hz, channel_count, bits_per_sam
 	return true;
 }
 
-function isHighDefinitionVideoFile({ width, height }: VideoFile): boolean {
+function isHighDefinitionVideoFile({ width, height }: VideoResource): boolean {
 	let is_ultrawide = width * 9 > 16 * height;
 	if (is_ultrawide) {
 		return width >= 1280;
@@ -176,7 +176,7 @@ export class EntityCardFactory {
 		);
 	}
 
-	protected makeImage(artwork: Array<ImageFile>, default_ar?: AspectRatio): xnode.XElement {
+	protected makeImage(artwork: Array<ImageResource>, default_ar?: AspectRatio): xnode.XElement {
 		let shared_ar: AspectRatio | undefined;
 		for (let image_file of artwork) {
 			let image_ar = { x: image_file.width, y: image_file.height };
