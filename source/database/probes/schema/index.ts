@@ -10,7 +10,8 @@ export const ShowMetadata: autoguard.serialization.MessageGuard<ShowMetadata> = 
 }, {
 	"summary": autoguard.guards.String,
 	"imdb": autoguard.guards.String,
-	"tmdb": autoguard.guards.Integer
+	"tmdb": autoguard.guards.Integer,
+	"year": autoguard.guards.Integer
 });
 
 export type ShowMetadata = autoguard.guards.Object<{
@@ -21,7 +22,8 @@ export type ShowMetadata = autoguard.guards.Object<{
 }, {
 	"summary": autoguard.guards.String,
 	"imdb": autoguard.guards.String,
-	"tmdb": autoguard.guards.Integer
+	"tmdb": autoguard.guards.Integer,
+	"year": autoguard.guards.Integer
 }>;
 
 export const EpisodeMetadata: autoguard.serialization.MessageGuard<EpisodeMetadata> = autoguard.guards.Object.of({
@@ -43,7 +45,8 @@ export const EpisodeMetadata: autoguard.serialization.MessageGuard<EpisodeMetada
 	}, {
 		"summary": autoguard.guards.String,
 		"imdb": autoguard.guards.String,
-		"tmdb": autoguard.guards.Integer
+		"tmdb": autoguard.guards.Integer,
+		"year": autoguard.guards.Integer
 	})
 }, {
 	"year": autoguard.guards.Number,
@@ -72,7 +75,8 @@ export type EpisodeMetadata = autoguard.guards.Object<{
 	}, {
 		"summary": autoguard.guards.String,
 		"imdb": autoguard.guards.String,
-		"tmdb": autoguard.guards.Integer
+		"tmdb": autoguard.guards.Integer,
+		"year": autoguard.guards.Integer
 	}>
 }, {
 	"year": autoguard.guards.Number,

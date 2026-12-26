@@ -228,6 +228,7 @@ const shows = context.createStore({
 	summary: context.createNullableStringField(),
 	imdb: context.createNullableStringField(),
 	tmdb: context.createNullableIntegerField(),
+	year_id: context.createNullableBinaryField(),
 	timestamp_ms: context.createNullableIntegerField(),
 	affinity: context.createNumberField(),
 	duration_ms: context.createIntegerField()

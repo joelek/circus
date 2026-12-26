@@ -5,7 +5,8 @@ guard ShowMetadata: {
 	"genres": string[],
 	"actors": string[],
 	"imdb"?: string,
-	"tmdb"?: integer
+	"tmdb"?: integer,
+	"year"?: integer
 };
 
 guard EpisodeMetadata: {
@@ -24,7 +25,8 @@ guard EpisodeMetadata: {
 		"genres": string[],
 		"actors": string[],
 		"imdb"?: string,
-		"tmdb"?: integer
+		"tmdb"?: integer,
+		"year"?: integer
 	},
 	"copyright"?: string,
 	"imdb"?: string,

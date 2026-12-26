@@ -291,10 +291,19 @@ async function associateArtistFiles(queue: WritableQueue, artist_id: Uint8Array,
 async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, ...file_ids: Array<Uint8Array>): Promise<void> {
 	let metadata = probe.metadata;
 	if (probes.schema.ShowMetadata.is(metadata)) {
+		let show_year_id: Uint8Array | undefined;
+		if (is.present(metadata.year)) {
+			show_year_id = makeBinaryId("year", metadata.year);
+			await stores.years.update(queue, {
+				year_id: show_year_id,
+				year: metadata.year
+			});
+		}
 		let show_id = makeBinaryId("show", metadata.title); // TODO: Add year.
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.title,
+			year_id: show_year_id,
 			summary: metadata.summary ?? null,
 			imdb: metadata.imdb ?? null,
 			tmdb: metadata.tmdb ?? null
@@ -333,10 +342,19 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 				year: metadata.year
 			});
 		}
+		let show_year_id: Uint8Array | undefined;
+		if (is.present(metadata.show.year)) {
+			show_year_id = makeBinaryId("year", metadata.show.year);
+			await stores.years.update(queue, {
+				year_id: show_year_id,
+				year: metadata.show.year
+			});
+		}
 		let show_id = makeBinaryId("show", metadata.show.title); // TODO: Add show year.
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.show.title,
+			year_id: show_year_id,
 			summary: metadata.show.summary ?? null,
 			imdb: metadata.show.imdb ?? null,
 			tmdb: metadata.show.tmdb ?? null
