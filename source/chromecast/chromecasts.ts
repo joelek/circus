@@ -35,7 +35,7 @@ function makeMediaInformation(item: Episode | Movie | Track | FileContext, media
 			streamType: "BUFFERED",
 			metadata: {
 				metadataType: 0,
-				title: `${episode.number}: ${episode.title}`,
+				title: episode.title,
 				subtitle: [show.title, season.title ?? `Season ${season.number}`].join(" \u00b7 ")
 			},
 			tracks: episode.subtitles.map((subtitle, subtitleIndex) => ({

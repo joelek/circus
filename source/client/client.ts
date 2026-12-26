@@ -239,10 +239,10 @@ videoElementMayBeLocked.addObserver((videoElementMayBeLocked) => {
 				let episode = currentEntry;
 				let season = episode.season;
 				let show = season.show;
-				mediaPlayerTitle.updateState(`${episode.number}: ${episode.title}`);
+				mediaPlayerTitle.updateState(episode.title);
 				mediaPlayerSubtitle.updateState([ show.title, season.title ?? `Season ${season.number}` ].join(" \u00b7 "));
 				session.setMetadata({
-					title: `${episode.number}: ${episode.title}`
+					title: episode.title
 				});
 			} else if (Movie.is(currentEntry)) {
 				let movie = currentEntry;
@@ -3505,7 +3505,7 @@ let updateviewforuri = async (uri: string): Promise<{ element: Element, title: s
 				.render();
 			return {
 				element,
-				title: `${episode.number}: ${episode.title}`
+				title: `${episode.title}`
 			};
 		});
 	} else if ((parts = /^video[/]episodes[/]([^/?]*)/.exec(uri)) !== null) {
