@@ -303,7 +303,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.title,
-			year_id: show_year_id,
+			year_id: show_year_id ?? null,
 			summary: metadata.summary ?? null,
 			imdb: metadata.imdb ?? null,
 			tmdb: metadata.tmdb ?? null
@@ -354,7 +354,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 		await stores.shows.update(queue, {
 			show_id: show_id,
 			name: metadata.show.title,
-			year_id: show_year_id,
+			year_id: show_year_id ?? null,
 			summary: metadata.show.summary ?? null,
 			imdb: metadata.show.imdb ?? null,
 			tmdb: metadata.show.tmdb ?? null
@@ -540,7 +540,7 @@ async function indexMetadata(queue: WritableQueue, probe: probes.schema.Probe, .
 		await stores.albums.update(queue, {
 			album_id: album_id,
 			title: metadata.title,
-			copyright: metadata.copyright,
+			copyright: metadata.copyright ?? null,
 			year_id: year_id ?? null,
 			tidal: metadata.tidal ?? null,
 			musicbrainz: metadata.musicbrainz ?? null
