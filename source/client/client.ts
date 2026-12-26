@@ -675,16 +675,9 @@ contextMenuEntity.addObserver(async (contextMenuEntity) => {
 					})
 			);
 		}
-		let tmdb = contextMenuEntity.tmdb; // NOTE: TMDB does not have a convenient way of linking to an episode through its id.
-		if (is.present(tmdb) && false) {
-			contextMenuItems.append(
-				xml.element("button")
-					.add(xml.text("TMDB"))
-					.on("click", async () => {
-						window.open(`https://www.themoviedb.org/tv/${tmdb}/season/${contextMenuEntity.season.number}/episode/${contextMenuEntity.number}`);
-						showContextMenu.updateState(false);
-					})
-			);
+		let tmdb = contextMenuEntity.tmdb;
+		if (is.present(tmdb)) {
+			// NOTE: TMDB does not have a convenient way of linking to an episode through its id.
 		}
 	} else if (apischema.objects.Artist.is(contextMenuEntity)) {
 		let tidal = contextMenuEntity.tidal;
